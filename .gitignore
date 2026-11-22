@@ -9,6 +9,9 @@ __pycache__/
 # Generated checkpoints, trajectories, and demo outputs
 outputs/
 
+# Local question exports used as training inputs
+/data/objective-dataset*.jsonl
+
 # Local-only probes and development checks
 /_probe*.py
 /scripts/selftest_step*.py

@@ -1,0 +1,62 @@
+import json
+
+import numpy as np
+
+from src.datasets.objective import ObjectiveQuestion, grouped_splits, load_objective_questions
+from src.execution.literature import Article, LiteratureIndex, LiteratureSearch, SearchState
+from src.training.literature import collect_case, evaluate, fixed_route, preferences
+
+
+def test_split_keeps_entity_and_source_components_together():
+    shared = (("pubmed", "pmid:1"),)
+    questions = [
+        ObjectiveQuestion("1", "First question", "A", "easy", shared),
+        ObjectiveQuestion("2", "Second question", "B", "easy", shared),
+        ObjectiveQuestion("3", "Third question", "B", "easy", (("pubmed", "pmid:2"),)),
+        *[ObjectiveQuestion(str(i), f"Question {i}", f"Entity {i}", "easy", ()) for i in range(4, 25)],
+    ]
+
+    splits = grouped_splits(questions, 42)
+    membership = {q.question_id: split for split, rows in splits.items() for q in rows}
+    assert len(membership) == len(questions)
+    assert membership["1"] == membership["2"] == membership["3"]
+    assert splits == grouped_splits(list(reversed(questions)), 42)
+
+
+def test_loader_exposes_only_question_and_reference_identifiers(tmp_path):
+    dataset = tmp_path / "export.jsonl"
+    dataset.write_text(json.dumps({
+        "question_id": "q1", "question": "What is the function?", "entity_id": "A",
+        "answer": ["private answer"], "suggested_retrieval": {"query": "private query"},
+        "answer_sources": [{"provider_id": "PubMed", "source_record_id": "PMID:12345"}],
+    }), encoding="utf-8")
+
+    [question] = load_objective_questions(dataset)
+    assert question.question == "What is the function?"
+    assert question.pmids == {"12345"}
+    assert not hasattr(question, "answer")
+    assert not hasattr(question, "suggested_retrieval")
+
+
+def test_search_comparisons_use_only_the_observed_state_as_features():
+    index = LiteratureIndex([
+        Article("1", "Specific protein", ""),
+        Article("2", "Alternate article", ""),
+        Article("3", "Follow-up", ""),
+    ], np.array([[0.0, 1.0], [1.0, 0.0], [0.6, 0.8]], dtype=np.float32))
+    search = LiteratureSearch(index, "Specific protein", np.array([1.0, 0.0], dtype=np.float32), top_k=1)
+    start = SearchState()
+    assert search.options(start) == (0, 1, 2)
+    first = search.advance(start, 1)
+    assert first.seen == (1,)
+    assert 3 in search.options(first)
+    assert search.advance(first, 0).seen == (1, 0)
+
+    case = collect_case("q1", search, frozenset({"1"}))
+    other_labels = collect_case("q1", search, frozenset({"2"}))
+    np.testing.assert_array_equal(case.branches[0].features, other_labels.branches[0].features)
+    assert case.branches[0].hits != other_labels.branches[0].hits
+    metrics, _ = evaluate([case], fixed_route(1, 0))
+    assert metrics["first_round_recall"] == 0.0
+    assert metrics["citation_recall"] == 1.0
+    assert len(preferences([case])[0]) > 0
