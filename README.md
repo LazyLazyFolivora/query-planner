@@ -3,6 +3,7 @@
 预算约束查询规划的循环骨架。**主流程的每一步都是一个可替换的策略**，默认全部走模型实现，规则实现作为基线保留。
 
 [客观题 PubMed 检索选择器实验](docs/objective-selector-experiment.md)记录了首版 MLP 的训练、盲测和复现步骤。
+[训练题 PubMed 轨迹验收](docs/live-pubmed-training-audit.md)记录了真实检索动作对照的采集和核验方法。
 
 配套文档：
 - `docs/D_步骤×可参考项目_对照表.md`（每步去哪个项目抄什么）
