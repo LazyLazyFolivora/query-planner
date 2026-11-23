@@ -35,3 +35,5 @@ python scripts/train_objective_selector.py --dataset $dataset --corpus $corpus -
 ```
 
 脚本会生成 `objective-selector.pt`、`metrics.json` 和 `split.json`。文献快照下载支持使用本地响应缓存继续。首次运行的语料 SHA-256 是 `bbb34174d631761d2bda2e3c4755e36061da63b35b13ad61002f145bae776b62`，原始题目 SHA-256 是 `51c8324d5039d7da981b057de00a3b7b84c73680f9f5a809206ec3a8e7c2980a`。原始题目、索引、缓存和权重保存在本地。
+
+新版 `objective-dataset.jsonl` 可以直接传给 `--dataset`。在 Python 中用 `src.datasets.objective.iter_objective_rows(Path(...))` 逐行读取完整题目和轨迹。文件按运行复用先前行已写出的步骤，读取器会自动还原每题截至发布的轨迹。需要将轨迹用于训练时，先读取整份文件，再筛选题目或拆分数据集。
