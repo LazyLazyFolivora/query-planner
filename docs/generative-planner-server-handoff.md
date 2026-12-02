@@ -61,7 +61,17 @@ dataset (1)/dataset.jsonl   129524d7314959540dd76b98422203e2e89c4d83f94f9c8afd60
 
 ## 服务器重现
 
-先在服务器检出交接分支，并把两份原始 JSONL 放到相同的 `data/` 相对路径。原始数据目前未跟踪，服务器 `git pull` 不会得到它们；现成 `outputs/` 也不会通过 Git 传过去。不要提交原始数据、模型权重或生成的输出。
+当前机器无法连接 GitHub 的 SSH 22 端口或 HTTPS 443 端口，因此这次本地交接提交未推送。远端 `feat/cross-tool-selector-training` 当前停在 `97c91cc`，本地在该提交之后还有数个提交。已在本地生成并验证 `outputs/generative-planner-handoff.bundle`（约 283 KB，随交接提交更新后应重新生成）。它包含远端分支之后的本地提交；该文件也被 `outputs/` 规则忽略。把 bundle 文件传到服务器后，在**已有该仓库的工作目录**执行：
+
+```bash
+git fetch origin feat/cross-tool-selector-training
+git fetch /path/to/generative-planner-handoff.bundle \
+  refs/heads/feat/cross-tool-selector-training:refs/remotes/handoff/generative-planner
+git switch -c feat/generative-planner-server refs/remotes/handoff/generative-planner
+git log -1 --oneline
+```
+
+服务器若已有同名本地分支，请先检查 `git status` 和提交，不要强行覆盖。再把两份原始 JSONL 放到相同的 `data/` 相对路径。原始数据目前未跟踪，服务器 `git pull` 或读取 bundle 都不会得到它们；现成 `outputs/` 也不会随 bundle 传过去。不要提交原始数据、模型权重或生成的输出。
 
 在服务器仓库根目录执行：
 
