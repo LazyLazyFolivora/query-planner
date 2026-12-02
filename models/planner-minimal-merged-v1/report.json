@@ -1,0 +1,125 @@
+{
+  "datasets": [
+    {
+      "path": "E:\\Cursor\\assumption\\projects\\query-planner\\data\\dataset\\dataset.jsonl",
+      "sha256": "ed8c745e48b5220ebc84d960807acf669dcf572f7e5b358f507657e68a9b20a7"
+    },
+    {
+      "path": "E:\\Cursor\\assumption\\projects\\query-planner\\data\\dataset (1)\\dataset.jsonl",
+      "sha256": "129524d7314959540dd76b98422203e2e89c4d83f94f9c8afd60c626b65df6cb"
+    }
+  ],
+  "samples": {
+    "train": 1788,
+    "validation": 250,
+    "test": 198
+  },
+  "groups": {
+    "train": 721,
+    "validation": 100,
+    "test": 85
+  },
+  "states": {
+    "train": 12115,
+    "validation": 1734,
+    "test": 1450
+  },
+  "classes": 22,
+  "skipped": {
+    "missing_target_source": 324
+  },
+  "selected_model": "logistic",
+  "majority_label": "external.documents.read|pubmed",
+  "majority_test_exact": 0.3738,
+  "results": {
+    "logistic": {
+      "validation": {
+        "states": 1734,
+        "exact": 0.6609,
+        "ready": 0.7682,
+        "source": 0.7572,
+        "non_pubmed": {
+          "states": 658,
+          "exact": 0.4711,
+          "ready": 0.6079
+        },
+        "first": {
+          "states": 245,
+          "exact": 0.8327,
+          "ready": 0.8898
+        },
+        "new_cohort": {
+          "states": 459,
+          "exact": 0.6253,
+          "ready": 0.695
+        }
+      },
+      "test": {
+        "states": 1450,
+        "exact": 0.6697,
+        "ready": 0.7834,
+        "source": 0.7628,
+        "non_pubmed": {
+          "states": 480,
+          "exact": 0.4729,
+          "ready": 0.6
+        },
+        "first": {
+          "states": 186,
+          "exact": 0.8602,
+          "ready": 0.9355
+        },
+        "new_cohort": {
+          "states": 404,
+          "exact": 0.5396,
+          "ready": 0.651
+        }
+      }
+    },
+    "mlp": {
+      "validation": {
+        "states": 1734,
+        "exact": 0.6194,
+        "ready": 0.7405,
+        "source": 0.7278,
+        "non_pubmed": {
+          "states": 658,
+          "exact": 0.459,
+          "ready": 0.6064
+        },
+        "first": {
+          "states": 245,
+          "exact": 0.8204,
+          "ready": 0.8776
+        },
+        "new_cohort": {
+          "states": 459,
+          "exact": 0.5163,
+          "ready": 0.634
+        }
+      },
+      "test": {
+        "states": 1450,
+        "exact": 0.64,
+        "ready": 0.76,
+        "source": 0.7434,
+        "non_pubmed": {
+          "states": 480,
+          "exact": 0.5062,
+          "ready": 0.6333
+        },
+        "first": {
+          "states": 186,
+          "exact": 0.8656,
+          "ready": 0.9409
+        },
+        "new_cohort": {
+          "states": 404,
+          "exact": 0.5248,
+          "ready": 0.6584
+        }
+      }
+    }
+  },
+  "limitations": "Action class only; no query arguments or live environment evaluation."
+}
