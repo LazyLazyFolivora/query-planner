@@ -7,6 +7,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 from scipy.sparse import csr_matrix, hstack
+from scipy.special import softmax
 
 from train_planner_minimal import clean_question
 
@@ -33,7 +34,11 @@ def main():
     if counts.sum():
         counts /= counts.sum()
     features = hstack((vector, csr_matrix(counts)), format="csr")
-    probabilities = artifact["model"].predict_proba(features)[0]
+    if artifact.get("kind") == "linear-ready-set-v1":
+        with_bias = hstack((features, csr_matrix(np.ones((1, 1)))), format="csr")
+        probabilities = softmax(np.asarray(with_bias @ artifact["weights"])[0])
+    else:
+        probabilities = artifact["model"].predict_proba(features)[0]
     top = np.argsort(probabilities)[-5:][::-1]
     print(json.dumps({"action_class": labels[top[0]],
                       "alternatives": [{"action_class": labels[index], "probability": round(float(probabilities[index]), 4)}

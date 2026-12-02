@@ -1,0 +1,891 @@
+{
+  "states": {
+    "train": 12185,
+    "validation": 1749,
+    "test": 1480
+  },
+  "classes": 22,
+  "train_multi_positive_states": 4153,
+  "regularization": 0.0001,
+  "maxiter": 250,
+  "skipped": {
+    "missing_target_source": 209
+  },
+  "experimental_model_dir": "models\\planner-minimal-ready-set-v1",
+  "variants": {
+    "single": {
+      "fit": {
+        "iterations": 125,
+        "converged": true,
+        "objective": 0.850724
+      },
+      "set_weight": 0.0,
+      "validation": {
+        "all": {
+          "states": 1749,
+          "exact": 0.6592,
+          "ready": 0.7616,
+          "source": 0.7564
+        },
+        "new_cohort": {
+          "states": 474,
+          "exact": 0.6139,
+          "ready": 0.6814,
+          "source": 0.692
+        },
+        "non_pubmed": {
+          "states": 423,
+          "exact": 0.4161,
+          "ready": 0.6194,
+          "source": 0.5059
+        },
+        "first": {
+          "states": 249,
+          "exact": 0.8313,
+          "ready": 0.8916,
+          "source": 0.8313
+        },
+        "source_switch": {
+          "states": 186,
+          "exact": 0.2527,
+          "ready": 0.4409,
+          "source": 0.3656
+        }
+      },
+      "test": {
+        "all": {
+          "states": 1480,
+          "exact": 0.6649,
+          "ready": 0.7838,
+          "source": 0.7554
+        },
+        "new_cohort": {
+          "states": 434,
+          "exact": 0.5346,
+          "ready": 0.6659,
+          "source": 0.6129
+        },
+        "non_pubmed": {
+          "states": 312,
+          "exact": 0.3846,
+          "ready": 0.6218,
+          "source": 0.4359
+        },
+        "first": {
+          "states": 196,
+          "exact": 0.8622,
+          "ready": 0.949,
+          "source": 0.8622
+        },
+        "source_switch": {
+          "states": 162,
+          "exact": 0.2346,
+          "ready": 0.4815,
+          "source": 0.3025
+        }
+      },
+      "pilot": {
+        "states": 30,
+        "reference_ready": 10,
+        "expanded_action": 10,
+        "reference_source": 5,
+        "expanded_source": 15
+      },
+      "pilot_predictions": [
+        {
+          "sample_id": "sample_f3431d3506d17f4c50aae9f1",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_28dcdf60c9c05a3021762576",
+          "prediction": "graph.resolve|primekg",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_c4759e5d6ca7bc6383434fa4",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_f3fd46f444925258f5ad5c88",
+          "prediction": "external.records.lookup|fda_labels",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6069e556a801a4e5db1153ff",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_1f1f9855692db42d1b846bb5",
+          "prediction": "external.records.lookup|hgnc",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_5deb1354c5f3e84261904abd",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_ec9bd53ced4c1d0954cfd016",
+          "prediction": "external.records.search|fda_labels",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6e48a659ef1cb99cc2851fb0",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.read|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_137d99faea690a1f9a243c7f",
+          "prediction": "external.records.search|fda_approvals",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_377151592817ae24c8402045",
+          "prediction": "control:stop",
+          "reference_target": "external.documents.read|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_9cf4d37bdd08e9aaa92e2423",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_7bae8d4bb2decd7a980c4c90",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_1a7041b485e86632939ed66c",
+          "prediction": "graph.resolve|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_9df56e3c562fa98b4c34d88d",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.records.search|fda_approvals",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_da6c9ddee3df2337878668d4",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_06b50ecd0b8ec318d86d6d6c",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_cfb6ef36fcc701de2a5e464b",
+          "prediction": "graph.resolve|primekg",
+          "reference_target": "external.records.search|ncbi_gene",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_8a1461bfd7d1cbc6de216920",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_85c0cf9264090ab83114a36d",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.records.search|fda_approvals",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6d2ac258756a1223b717c655",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_356dc5789ceea2c9c01ddec3",
+          "prediction": "graph.resolve|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_b10094da5af24b00f6dbb49c",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_e63fb43467a092f02bce27ce",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_fca7dd61ed806c8441fd6e2c",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_8791fcaac1a59b1b04e07afe",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_c4580fc50c6645f3f028d8fc",
+          "prediction": "graph.resolve|primekg",
+          "reference_target": "external.records.search|ctd",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_f7928de02c008d91bd96732a",
+          "prediction": "external.records.lookup|fda_labels",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_e1684cf3995c317f5ff3eb79",
+          "prediction": "graph.resolve|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_2beda24775271ac95c317349",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": false,
+          "verified_additional": false
+        }
+      ]
+    },
+    "mixed": {
+      "fit": {
+        "iterations": 98,
+        "converged": true,
+        "objective": 0.719534
+      },
+      "set_weight": 0.5,
+      "validation": {
+        "all": {
+          "states": 1749,
+          "exact": 0.6329,
+          "ready": 0.7953,
+          "source": 0.7587
+        },
+        "new_cohort": {
+          "states": 474,
+          "exact": 0.5928,
+          "ready": 0.7152,
+          "source": 0.6962
+        },
+        "non_pubmed": {
+          "states": 423,
+          "exact": 0.4043,
+          "ready": 0.6738,
+          "source": 0.5035
+        },
+        "first": {
+          "states": 249,
+          "exact": 0.8313,
+          "ready": 0.8876,
+          "source": 0.8313
+        },
+        "source_switch": {
+          "states": 186,
+          "exact": 0.2957,
+          "ready": 0.6129,
+          "source": 0.3548
+        }
+      },
+      "test": {
+        "all": {
+          "states": 1480,
+          "exact": 0.6392,
+          "ready": 0.8216,
+          "source": 0.7568
+        },
+        "new_cohort": {
+          "states": 434,
+          "exact": 0.523,
+          "ready": 0.7189,
+          "source": 0.6083
+        },
+        "non_pubmed": {
+          "states": 312,
+          "exact": 0.3622,
+          "ready": 0.6891,
+          "source": 0.4167
+        },
+        "first": {
+          "states": 196,
+          "exact": 0.8469,
+          "ready": 0.949,
+          "source": 0.8469
+        },
+        "source_switch": {
+          "states": 162,
+          "exact": 0.284,
+          "ready": 0.6296,
+          "source": 0.321
+        }
+      },
+      "pilot": {
+        "states": 30,
+        "reference_ready": 16,
+        "expanded_action": 16,
+        "reference_source": 2,
+        "expanded_source": 13
+      },
+      "pilot_predictions": [
+        {
+          "sample_id": "sample_f3431d3506d17f4c50aae9f1",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_28dcdf60c9c05a3021762576",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_c4759e5d6ca7bc6383434fa4",
+          "prediction": "external.records.search|fda_labels",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_f3fd46f444925258f5ad5c88",
+          "prediction": "external.records.lookup|fda_labels",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6069e556a801a4e5db1153ff",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_1f1f9855692db42d1b846bb5",
+          "prediction": "external.records.lookup|hgnc",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_5deb1354c5f3e84261904abd",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_ec9bd53ced4c1d0954cfd016",
+          "prediction": "external.records.search|fda_labels",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6e48a659ef1cb99cc2851fb0",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.read|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_137d99faea690a1f9a243c7f",
+          "prediction": "external.records.search|fda_approvals",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_377151592817ae24c8402045",
+          "prediction": "control:stop",
+          "reference_target": "external.documents.read|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_9cf4d37bdd08e9aaa92e2423",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_7bae8d4bb2decd7a980c4c90",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_1a7041b485e86632939ed66c",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_9df56e3c562fa98b4c34d88d",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.records.search|fda_approvals",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_da6c9ddee3df2337878668d4",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_06b50ecd0b8ec318d86d6d6c",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_cfb6ef36fcc701de2a5e464b",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.records.search|ncbi_gene",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_8a1461bfd7d1cbc6de216920",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_85c0cf9264090ab83114a36d",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.records.search|fda_approvals",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6d2ac258756a1223b717c655",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_356dc5789ceea2c9c01ddec3",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_b10094da5af24b00f6dbb49c",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_e63fb43467a092f02bce27ce",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_fca7dd61ed806c8441fd6e2c",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_8791fcaac1a59b1b04e07afe",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_c4580fc50c6645f3f028d8fc",
+          "prediction": "graph.resolve|primekg",
+          "reference_target": "external.records.search|ctd",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_f7928de02c008d91bd96732a",
+          "prediction": "external.records.lookup|fda_labels",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_e1684cf3995c317f5ff3eb79",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_2beda24775271ac95c317349",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": false,
+          "verified_additional": false
+        }
+      ]
+    },
+    "ready_set": {
+      "fit": {
+        "iterations": 84,
+        "converged": true,
+        "objective": 0.454954
+      },
+      "set_weight": 1.0,
+      "validation": {
+        "all": {
+          "states": 1749,
+          "exact": 0.5586,
+          "ready": 0.8222,
+          "source": 0.7524
+        },
+        "new_cohort": {
+          "states": 474,
+          "exact": 0.5063,
+          "ready": 0.73,
+          "source": 0.6751
+        },
+        "non_pubmed": {
+          "states": 423,
+          "exact": 0.2624,
+          "ready": 0.7069,
+          "source": 0.4421
+        },
+        "first": {
+          "states": 249,
+          "exact": 0.7952,
+          "ready": 0.8715,
+          "source": 0.7952
+        },
+        "source_switch": {
+          "states": 186,
+          "exact": 0.3495,
+          "ready": 0.7903,
+          "source": 0.4032
+        }
+      },
+      "test": {
+        "all": {
+          "states": 1480,
+          "exact": 0.5703,
+          "ready": 0.8419,
+          "source": 0.7581
+        },
+        "new_cohort": {
+          "states": 434,
+          "exact": 0.4608,
+          "ready": 0.7327,
+          "source": 0.5991
+        },
+        "non_pubmed": {
+          "states": 312,
+          "exact": 0.2788,
+          "ready": 0.7019,
+          "source": 0.3718
+        },
+        "first": {
+          "states": 196,
+          "exact": 0.8418,
+          "ready": 0.9439,
+          "source": 0.8418
+        },
+        "source_switch": {
+          "states": 162,
+          "exact": 0.3025,
+          "ready": 0.7593,
+          "source": 0.3395
+        }
+      },
+      "pilot": {
+        "states": 30,
+        "reference_ready": 23,
+        "expanded_action": 23,
+        "reference_source": 2,
+        "expanded_source": 13
+      },
+      "pilot_predictions": [
+        {
+          "sample_id": "sample_f3431d3506d17f4c50aae9f1",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_28dcdf60c9c05a3021762576",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_c4759e5d6ca7bc6383434fa4",
+          "prediction": "external.records.search|fda_labels",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_f3fd46f444925258f5ad5c88",
+          "prediction": "external.records.lookup|fda_labels",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6069e556a801a4e5db1153ff",
+          "prediction": "external.documents.search|pubmed",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_1f1f9855692db42d1b846bb5",
+          "prediction": "external.records.lookup|hgnc",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_5deb1354c5f3e84261904abd",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_ec9bd53ced4c1d0954cfd016",
+          "prediction": "external.records.lookup|fda_labels",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6e48a659ef1cb99cc2851fb0",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.documents.read|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_137d99faea690a1f9a243c7f",
+          "prediction": "external.records.search|fda_approvals",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_377151592817ae24c8402045",
+          "prediction": "control:stop",
+          "reference_target": "external.documents.read|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_9cf4d37bdd08e9aaa92e2423",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_7bae8d4bb2decd7a980c4c90",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_1a7041b485e86632939ed66c",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_9df56e3c562fa98b4c34d88d",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_approvals",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_da6c9ddee3df2337878668d4",
+          "prediction": "graph.relations|primekg",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_06b50ecd0b8ec318d86d6d6c",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_cfb6ef36fcc701de2a5e464b",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.records.search|ncbi_gene",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_8a1461bfd7d1cbc6de216920",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_85c0cf9264090ab83114a36d",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_approvals",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_6d2ac258756a1223b717c655",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_356dc5789ceea2c9c01ddec3",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_b10094da5af24b00f6dbb49c",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.documents.search|europe_pmc",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_e63fb43467a092f02bce27ce",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_fca7dd61ed806c8441fd6e2c",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_8791fcaac1a59b1b04e07afe",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "external.records.search|fda_labels",
+          "reference_ready": true,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_c4580fc50c6645f3f028d8fc",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.records.search|ctd",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_f7928de02c008d91bd96732a",
+          "prediction": "external.records.lookup|fda_labels",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": false,
+          "verified_additional": false
+        },
+        {
+          "sample_id": "sample_e1684cf3995c317f5ff3eb79",
+          "prediction": "graph.neighbors|primekg",
+          "reference_target": "external.documents.search|pubmed",
+          "reference_ready": true,
+          "verified_additional": true
+        },
+        {
+          "sample_id": "sample_2beda24775271ac95c317349",
+          "prediction": "external.documents.read|pubmed",
+          "reference_target": "graph.resolve|primekg",
+          "reference_ready": true,
+          "verified_additional": false
+        }
+      ]
+    }
+  },
+  "interpretation": "Both models share features, groups and optimizer. ready_set uses documented acceptable classes; validation pilot contains verified extra positives only for evaluation. Test remains reference-plan-only."
+}
