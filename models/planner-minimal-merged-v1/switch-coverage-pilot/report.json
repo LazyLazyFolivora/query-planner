@@ -1,0 +1,50 @@
+{
+  "split": "validation",
+  "seed": 42,
+  "independent_groups": 30,
+  "inputs_sha256": {
+    "data\\dataset\\dataset.jsonl": "ed8c745e48b5220ebc84d960807acf669dcf572f7e5b358f507657e68a9b20a7",
+    "data\\dataset (1)\\dataset.jsonl": "129524d7314959540dd76b98422203e2e89c4d83f94f9c8afd60c626b65df6cb",
+    "models\\planner-minimal-merged-v1\\selector.joblib": "c00142e818c5e89704fecd275eac0a9786a7aa2a420d93c1e5c80d004c6f6c3c"
+  },
+  "eligible_groups": 30,
+  "cohorts": {
+    "dataset": 19,
+    "dataset (1)": 11
+  },
+  "source_switches": {
+    "pubmed -> europe_pmc": 3,
+    "primekg -> fda_labels": 2,
+    "fda_labels -> pubmed": 4,
+    "hgnc -> fda_labels": 1,
+    "primekg -> pubmed": 6,
+    "europe_pmc -> pubmed": 2,
+    "fda_approvals -> fda_labels": 1,
+    "pubmed -> fda_labels": 3,
+    "pubmed -> fda_approvals": 2,
+    "primekg -> ncbi_gene": 1,
+    "pubmed -> primekg": 3,
+    "primekg -> ctd": 1,
+    "fda_labels -> primekg": 1
+  },
+  "reference_ready_hit": 0.4333,
+  "reference_source_hit": 0.3,
+  "logistic_comparison": {
+    "counts": {
+      "states": 30,
+      "exact": 0.1333,
+      "ready": 0.3,
+      "source": 0.1667
+    },
+    "ordered_evidence": {
+      "states": 30,
+      "exact": 0.1667,
+      "ready": 0.4333,
+      "source": 0.2
+    }
+  },
+  "skipped_during_load": {
+    "missing_target_source": 209
+  },
+  "interpretation": "Reference-plan scores are diagnostic only. Review fields are blank; no semantic coverage or negative label has been inferred."
+}

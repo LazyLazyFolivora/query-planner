@@ -1,0 +1,15 @@
+{
+  "states": 30,
+  "executed_cases": 13,
+  "verified_partial_positive_cases": 11,
+  "unknown_cases": 19,
+  "confirmed_negative_source_cases": 0,
+  "verified_local_no_gain_actions": 1,
+  "mlp": {
+    "reference_action_hit": 13,
+    "reference_source_hit": 9,
+    "expanded_action_hit": 13,
+    "expanded_source_hit": 18
+  },
+  "interpretation": "Expanded scores are lower-bound hits after adding executed and evidenced alternatives; unknown actions may also be valid."
+}
