@@ -884,7 +884,80 @@
           "reference_ready": true,
           "verified_additional": false
         }
-      ]
+      ],
+      "source_mass_decoding": {
+        "validation": {
+          "all": {
+            "states": 1749,
+            "exact": 0.5569,
+            "ready": 0.8205,
+            "source": 0.7553
+          },
+          "new_cohort": {
+            "states": 474,
+            "exact": 0.5042,
+            "ready": 0.73,
+            "source": 0.6878
+          },
+          "non_pubmed": {
+            "states": 423,
+            "exact": 0.2766,
+            "ready": 0.721,
+            "source": 0.4752
+          },
+          "first": {
+            "states": 249,
+            "exact": 0.7992,
+            "ready": 0.8755,
+            "source": 0.7992
+          },
+          "source_switch": {
+            "states": 186,
+            "exact": 0.3333,
+            "ready": 0.7742,
+            "source": 0.3978
+          }
+        },
+        "test": {
+          "all": {
+            "states": 1480,
+            "exact": 0.5655,
+            "ready": 0.8365,
+            "source": 0.7547
+          },
+          "new_cohort": {
+            "states": 434,
+            "exact": 0.4516,
+            "ready": 0.7212,
+            "source": 0.5945
+          },
+          "non_pubmed": {
+            "states": 312,
+            "exact": 0.2724,
+            "ready": 0.6923,
+            "source": 0.3718
+          },
+          "first": {
+            "states": 196,
+            "exact": 0.8418,
+            "ready": 0.9439,
+            "source": 0.8418
+          },
+          "source_switch": {
+            "states": 162,
+            "exact": 0.284,
+            "ready": 0.7407,
+            "source": 0.321
+          }
+        },
+        "pilot": {
+          "states": 30,
+          "reference_ready": 23,
+          "expanded_action": 23,
+          "reference_source": 2,
+          "expanded_source": 13
+        }
+      }
     }
   },
   "interpretation": "Both models share features, groups and optimizer. ready_set uses documented acceptable classes; validation pilot contains verified extra positives only for evaluation. Test remains reference-plan-only."

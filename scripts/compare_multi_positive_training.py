@@ -8,7 +8,7 @@ import joblib
 import numpy as np
 from scipy.optimize import minimize
 from scipy.sparse import hstack, csr_matrix
-from scipy.special import logsumexp
+from scipy.special import logsumexp, softmax
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from build_switch_coverage_pilot import select
@@ -84,6 +84,21 @@ def pilot_score(selected, reviewed, predictions):
     return result
 
 
+def source_mass_predictions(matrix, weights, labels):
+    """Choose a source by summed action probability, then its top action."""
+    probabilities = softmax(np.asarray(matrix @ weights), axis=1)
+    groups = {}
+    for position, action in enumerate(labels):
+        groups.setdefault(source(action), []).append(position)
+    sources = list(groups)
+    mass = np.column_stack([probabilities[:, groups[name]].sum(axis=1) for name in sources])
+    result = []
+    for row_index, source_index in enumerate(mass.argmax(axis=1)):
+        actions = groups[sources[source_index]]
+        result.append(labels[max(actions, key=lambda index: probabilities[row_index, index])])
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("datasets", nargs="+", type=Path)
@@ -130,6 +145,19 @@ def main():
                                "verified_additional": pilot_pred[sample_id] in reviewed[sample_id]["additional_positive_actions"]}
                               for sample_id, row in selected.items()
                           ]}
+        if mode == "ready_set":
+            validation_mass = source_mass_predictions(matrices["validation"], weights, labels)
+            test_mass = source_mass_predictions(matrices["test"], weights, labels)
+            pilot_mass_all = {(row["sample"], row["target_step_id"], tuple(row["history_step_ids"])): pred
+                              for row, pred in zip(validation, validation_mass)}
+            pilot_mass = {sample_id: pilot_mass_all[(row["sample"], row["target_step_id"],
+                                                     tuple(row["history_step_ids"]))]
+                          for sample_id, row in selected.items()}
+            variants[mode]["source_mass_decoding"] = {
+                "validation": evaluate(validation, validation_mass),
+                "test": evaluate(test, test_mass),
+                "pilot": pilot_score(selected, reviewed, pilot_mass),
+            }
     report = {"states": {name: len(items) for name, items in rows.items()}, "classes": len(labels),
               "train_multi_positive_states": int(sum(len(row["ready"] & set(labels)) > 1 for row in train)),
               "regularization": 0.0001, "maxiter": 250, "skipped": skipped,
@@ -139,7 +167,8 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({mode: {"fit": value["fit"], "validation_switch": value["validation"]["source_switch"],
-                             "test_switch": value["test"]["source_switch"], "pilot": value["pilot"]}
+                             "test_switch": value["test"]["source_switch"], "pilot": value["pilot"],
+                             "source_mass_test_switch": value.get("source_mass_decoding", {}).get("test", {}).get("source_switch")}
                       for mode, value in variants.items()}, ensure_ascii=False, indent=2))
 
 
