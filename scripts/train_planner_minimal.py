@@ -17,7 +17,12 @@ from sklearn.neural_network import MLPClassifier
 
 
 def label(action):
-    return "control:stop" if action == "stop" else action["capability_id"] + "|" + str(action.get("source_id") or "")
+    if action == "stop":
+        return "control:stop"
+    source = action.get("source_id")
+    if source is None and action["capability_id"].startswith("graph."):
+        source = "primekg"
+    return action["capability_id"] + "|" + str(source or "")
 
 
 def clean_question(text):
@@ -54,11 +59,16 @@ def load(paths):
                     history = transition["history_step_ids"]
                     prior = [observations[sid] for sid in history[-3:] if sid in observations]
                     text = " ".join(json.dumps(item.get("observation", {}), ensure_ascii=False)[:300] for item in prior)
+                    ordered_history = [(label(actions[sid]),
+                                        json.dumps(observations[sid].get("observation", {}), ensure_ascii=False)[:300])
+                                       for sid in history[-6:] if sid in actions and sid in observations]
                     ready = {label(actions[sid] if sid != "stop" else "stop") for sid in transition["acceptable_step_ids"]}
                     rows[split].append({"group": sample["split_group_id"], "sample": sample["sample_id"],
                                         "cohort": path.parent.name, "question": clean_question(sample["question"]),
+                                        "target_step_id": target_id, "history_step_ids": list(history),
                                         "history": [label(actions[sid]) for sid in history if sid in actions],
-                                        "observed_text": text, "target": target, "ready": ready})
+                                        "observed_text": text, "ordered_history": ordered_history,
+                                        "target": target, "ready": ready})
     groups = [{row["group"] for row in items} for items in rows.values()]
     if any(groups[i] & groups[j] for i in range(3) for j in range(i + 1, 3)):
         raise ValueError("Split groups overlap")

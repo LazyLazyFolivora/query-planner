@@ -1,0 +1,182 @@
+{
+  "samples": {
+    "train": 1788,
+    "validation": 250,
+    "test": 198
+  },
+  "states": {
+    "train": 12185,
+    "validation": 1749,
+    "test": 1480
+  },
+  "skipped": {
+    "missing_target_source": 209
+  },
+  "selection_rule": "Highest validation source-switch ready among variants within 2 points of baseline overall ready",
+  "selected": "ordered_evidence",
+  "validation": {
+    "counts": {
+      "all": {
+        "states": 1749,
+        "exact": 0.6615,
+        "ready": 0.7679,
+        "source": 0.761
+      },
+      "new_cohort": {
+        "states": 474,
+        "exact": 0.6287,
+        "ready": 0.6983,
+        "source": 0.7068
+      },
+      "non_pubmed": {
+        "states": 423,
+        "exact": 0.4232,
+        "ready": 0.6217,
+        "source": 0.5106
+      },
+      "first": {
+        "states": 249,
+        "exact": 0.8313,
+        "ready": 0.8916,
+        "source": 0.8313
+      },
+      "source_switch": {
+        "states": 186,
+        "exact": 0.2688,
+        "ready": 0.4624,
+        "source": 0.3763
+      }
+    },
+    "ordered_actions": {
+      "all": {
+        "states": 1749,
+        "exact": 0.6861,
+        "ready": 0.7799,
+        "source": 0.781
+      },
+      "new_cohort": {
+        "states": 474,
+        "exact": 0.6646,
+        "ready": 0.7194,
+        "source": 0.7342
+      },
+      "non_pubmed": {
+        "states": 423,
+        "exact": 0.5083,
+        "ready": 0.6596,
+        "source": 0.5674
+      },
+      "first": {
+        "states": 249,
+        "exact": 0.8273,
+        "ready": 0.8876,
+        "source": 0.8273
+      },
+      "source_switch": {
+        "states": 186,
+        "exact": 0.2796,
+        "ready": 0.4677,
+        "source": 0.3441
+      }
+    },
+    "ordered_evidence": {
+      "all": {
+        "states": 1749,
+        "exact": 0.6953,
+        "ready": 0.7896,
+        "source": 0.7879
+      },
+      "new_cohort": {
+        "states": 474,
+        "exact": 0.6688,
+        "ready": 0.7257,
+        "source": 0.7468
+      },
+      "non_pubmed": {
+        "states": 423,
+        "exact": 0.5201,
+        "ready": 0.6856,
+        "source": 0.5721
+      },
+      "first": {
+        "states": 249,
+        "exact": 0.8313,
+        "ready": 0.8876,
+        "source": 0.8313
+      },
+      "source_switch": {
+        "states": 186,
+        "exact": 0.3011,
+        "ready": 0.4839,
+        "source": 0.3763
+      }
+    }
+  },
+  "test": {
+    "ordered_evidence": {
+      "all": {
+        "states": 1480,
+        "exact": 0.7027,
+        "ready": 0.8169,
+        "source": 0.7932
+      },
+      "new_cohort": {
+        "states": 434,
+        "exact": 0.5829,
+        "ready": 0.7074,
+        "source": 0.6636
+      },
+      "non_pubmed": {
+        "states": 312,
+        "exact": 0.4712,
+        "ready": 0.6891,
+        "source": 0.5321
+      },
+      "first": {
+        "states": 196,
+        "exact": 0.8776,
+        "ready": 0.9541,
+        "source": 0.8776
+      },
+      "source_switch": {
+        "states": 162,
+        "exact": 0.2716,
+        "ready": 0.5617,
+        "source": 0.3272
+      }
+    },
+    "counts": {
+      "all": {
+        "states": 1480,
+        "exact": 0.6676,
+        "ready": 0.7872,
+        "source": 0.7581
+      },
+      "new_cohort": {
+        "states": 434,
+        "exact": 0.5415,
+        "ready": 0.6728,
+        "source": 0.6175
+      },
+      "non_pubmed": {
+        "states": 312,
+        "exact": 0.3878,
+        "ready": 0.625,
+        "source": 0.4359
+      },
+      "first": {
+        "states": 196,
+        "exact": 0.8571,
+        "ready": 0.9439,
+        "source": 0.8571
+      },
+      "source_switch": {
+        "states": 162,
+        "exact": 0.2531,
+        "ready": 0.5062,
+        "source": 0.321
+      }
+    }
+  },
+  "limitations": "Ordered features are still shallow TF-IDF and last-four-action positions, not a recurrent neural model."
+}

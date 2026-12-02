@@ -20,103 +20,103 @@
     "test": 85
   },
   "states": {
-    "train": 12115,
-    "validation": 1734,
-    "test": 1450
+    "train": 12185,
+    "validation": 1749,
+    "test": 1480
   },
   "classes": 22,
   "skipped": {
-    "missing_target_source": 324
+    "missing_target_source": 209
   },
-  "selected_model": "logistic",
+  "selected_model": "mlp",
   "majority_label": "external.documents.read|pubmed",
-  "majority_test_exact": 0.3738,
+  "majority_test_exact": 0.3662,
   "results": {
     "logistic": {
       "validation": {
-        "states": 1734,
-        "exact": 0.6609,
-        "ready": 0.7682,
-        "source": 0.7572,
+        "states": 1749,
+        "exact": 0.6615,
+        "ready": 0.7679,
+        "source": 0.761,
         "non_pubmed": {
-          "states": 658,
-          "exact": 0.4711,
-          "ready": 0.6079
+          "states": 673,
+          "exact": 0.4829,
+          "ready": 0.6077
         },
         "first": {
-          "states": 245,
-          "exact": 0.8327,
-          "ready": 0.8898
+          "states": 249,
+          "exact": 0.8313,
+          "ready": 0.8916
         },
         "new_cohort": {
-          "states": 459,
-          "exact": 0.6253,
-          "ready": 0.695
+          "states": 474,
+          "exact": 0.6287,
+          "ready": 0.6983
         }
       },
       "test": {
-        "states": 1450,
-        "exact": 0.6697,
-        "ready": 0.7834,
-        "source": 0.7628,
+        "states": 1480,
+        "exact": 0.6676,
+        "ready": 0.7872,
+        "source": 0.7581,
         "non_pubmed": {
-          "states": 480,
-          "exact": 0.4729,
-          "ready": 0.6
+          "states": 510,
+          "exact": 0.4765,
+          "ready": 0.6216
         },
         "first": {
-          "states": 186,
-          "exact": 0.8602,
-          "ready": 0.9355
+          "states": 196,
+          "exact": 0.8571,
+          "ready": 0.9439
         },
         "new_cohort": {
-          "states": 404,
-          "exact": 0.5396,
-          "ready": 0.651
+          "states": 434,
+          "exact": 0.5415,
+          "ready": 0.6728
         }
       }
     },
     "mlp": {
       "validation": {
-        "states": 1734,
-        "exact": 0.6194,
-        "ready": 0.7405,
-        "source": 0.7278,
+        "states": 1749,
+        "exact": 0.6472,
+        "ready": 0.7804,
+        "source": 0.7599,
         "non_pubmed": {
-          "states": 658,
-          "exact": 0.459,
-          "ready": 0.6064
+          "states": 673,
+          "exact": 0.4889,
+          "ready": 0.63
         },
         "first": {
-          "states": 245,
-          "exact": 0.8204,
-          "ready": 0.8776
+          "states": 249,
+          "exact": 0.8072,
+          "ready": 0.8835
         },
         "new_cohort": {
-          "states": 459,
-          "exact": 0.5163,
-          "ready": 0.634
+          "states": 474,
+          "exact": 0.5928,
+          "ready": 0.7025
         }
       },
       "test": {
-        "states": 1450,
-        "exact": 0.64,
-        "ready": 0.76,
-        "source": 0.7434,
+        "states": 1480,
+        "exact": 0.6378,
+        "ready": 0.7892,
+        "source": 0.75,
         "non_pubmed": {
-          "states": 480,
-          "exact": 0.5062,
-          "ready": 0.6333
+          "states": 510,
+          "exact": 0.4882,
+          "ready": 0.6412
         },
         "first": {
-          "states": 186,
-          "exact": 0.8656,
-          "ready": 0.9409
+          "states": 196,
+          "exact": 0.8622,
+          "ready": 0.9388
         },
         "new_cohort": {
-          "states": 404,
-          "exact": 0.5248,
-          "ready": 0.6584
+          "states": 434,
+          "exact": 0.523,
+          "ready": 0.6935
         }
       }
     }
